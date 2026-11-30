@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1e1b4b">
+<title>Staff sign-in</title>
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main id="app"><section class="auth">
+<img class="logo-h big" src="/logo-h.svg" alt="B Pay" width="168" height="60">
+<h1>Staff sign-in</h1>
+<p class="muted" style="margin:0">For the shop owner only.</p>
+<label class="remember" for="rem" hidden style="display:none;align-items:flex-start;gap:10px;margin-top:22px;font-size:15px;line-height:1.35;cursor:pointer">
+<input type="checkbox" id="rem" checked style="width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#4F46E5">
+<span><b>Remember this phone (30 days)</b><br><span class="muted" style="font-size:13px">Stay signed in on this phone only. Don't tick on a shared phone.</span></span>
+</label>
+<button class="btn ghost" id="gbtn" style="margin-top:16px" hidden>Sign in with Google</button>
+<form id="f" novalidate hidden>
+<label class="f" for="pw">Password</label>
+<input class="in" id="pw" type="password" autocomplete="current-password" maxlength="300" required>
+<button class="btn" style="margin-top:16px" id="go">Sign in</button>
+</form>
+<div class="err" id="er" role="alert"></div>
+<div class="note" id="off" hidden>Password sign-in is turned off. Please use Google.</div>
+</section></main>
+<script src="/staff-login.js" defer></script>
+</body>
+</html>

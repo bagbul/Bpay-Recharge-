@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e1b4b"><link rel="icon" href="/favicon-32.png" type="image/png">
+<title>B Pay · Delete my account / data</title><link rel="stylesheet" href="/app.css">
+<style>.doc{max-width:720px;margin:0 auto;padding:18px 18px 40px;line-height:1.55;font-size:15.5px;color:var(--ink,#111)}.doc h1{font-size:24px;margin:14px 0 4px}.doc h2{font-size:17px;margin:22px 0 6px}.doc ul{padding-left:20px}.doc li{margin:4px 0}.doc .muted{color:#666;font-size:13.5px}.doc nav{margin-top:28px;font-size:14px;line-height:2}.doc .box{background:#f6f6fb;border-radius:12px;padding:12px 14px;margin:12px 0}</style></head>
+<body><main class="doc">
+<a href="/"><img src="/logo-h.svg" alt="B Pay" width="150" height="54"></a>
+<h1>Delete my account / data</h1><p class="muted">Last updated: 26 October 2026</p>
+
+<p>You can ask B Pay to delete your account and personal data.</p>
+<h2>What happens</h2>
+<ul><li><b>Deleted:</b> your name, mobile number, email, date of birth, Google sign-in link, password, saved numbers and private shop notes. You are signed out everywhere and cannot sign in to this account again.</li>
+<li><b>Kept, without your name or number:</b> records of payments, recharges, UTRs, wallet history and support tickets, because a shop must keep accounting records by law and to handle disputes.</li>
+<li><b>Before deleting:</b> any wallet balance must be used or settled with the shop, and pending requests must be finished. The shop will contact you if something is left.</li>
+<li>The shop owner completes the request, normally within 7 days. You can make a new account later with the same number.</li></ul>
+<div class="box" id="del">
+<p id="dmsg">Checking whether you are signed in…</p>
+<form id="dform" hidden novalidate>
+<label class="f" for="dreason">Reason (optional)</label><textarea class="in" id="dreason" maxlength="300" rows="3"></textarea>
+<label class="f" for="dconf">Type <b>DELETE</b> to confirm</label><input class="in" id="dconf" autocomplete="off" maxlength="10">
+<div class="err" id="derr" role="alert"></div>
+<button class="btn" id="dgo" style="margin-top:12px">Ask the shop to delete my account</button>
+</form>
+<button class="btn ghost" id="dcancel" hidden style="margin-top:12px">Cancel my delete request</button>
+</div>
+<p>Can't sign in? Email <a href="mailto:bagbulshops@gmail.com?subject=Delete%20my%20B%20Pay%20account">bagbulshops@gmail.com</a> from the email on your account, or message the shop from your registered mobile number, with the words "Delete my B Pay account".</p>
+<script src="/delete-account.js"></script>
+<nav aria-label="Policies"><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a> · <a href="/refund">Refund Policy</a> · <a href="/delete-account">Delete my account / data</a> · <a href="/">Back to B Pay</a></nav>
+</main></body></html>

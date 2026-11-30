@@ -1,0 +1,24 @@
+import { chromium } from '/home/user/devtools/node_modules/playwright/index.mjs';
+const [BASE, OUT] = process.argv.slice(2);
+const browser = await chromium.launch(); const errors = []; const facts = {};
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, timezoneId: 'Asia/Kolkata', locale: 'en-IN' }); const p = await ctx.newPage();
+p.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); }); p.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+await p.goto(BASE + '/staff-login');
+facts.login = (await p.request.post(BASE + '/api/staff/login', { data: { password: process.env.ADMIN_PW }, headers: { origin: BASE } })).status();
+const hide = () => p.evaluate(() => { const t = document.getElementById('toast'); if (t) t.classList.remove('show'); });
+await p.goto(BASE + '/admin#/income'); await p.waitForSelector('#myinc', { timeout: 15000 });
+facts.myinc = (await p.$eval('#myinc', (e) => e.innerText)).replace(/\s+/g, ' ');
+facts.overflow_income = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+for (const k of ['week', 'month']) { await p.click(`.filters button[data-r="${k}"]`); await p.waitForTimeout(500); facts['net_' + k] = await p.$eval('#mynet', (e) => e.textContent); }
+await p.click('.filters button[data-r="today"]'); await p.waitForSelector('#myinc'); await p.waitForTimeout(500); await hide();
+await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(300);
+await p.screenshot({ path: OUT + '/income.png' });
+await p.screenshot({ path: OUT + '/income-full.png', fullPage: true });
+await p.goto(BASE + '/admin#/provider'); await p.waitForSelector('#lapu', { timeout: 15000 }); await p.waitForTimeout(400);
+facts.incmini = (await p.$eval('#incmini', (e) => e.innerText)).replace(/\s+/g, ' ');
+facts.overflow_provider = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+await p.screenshot({ path: OUT + '/provider-top.png' });
+await p.$eval('#lapu', (e) => e.scrollIntoView({ block: 'start' })); await p.evaluate(() => window.scrollBy(0, -120)); await p.waitForTimeout(300);
+await p.screenshot({ path: OUT + '/lapu2.png' });
+await p.screenshot({ path: OUT + '/provider-full.png', fullPage: true });
+facts.errors = errors; console.log(JSON.stringify(facts, null, 1)); await browser.close();

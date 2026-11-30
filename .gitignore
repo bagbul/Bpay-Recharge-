@@ -1,0 +1,16 @@
+# Build output - never commit, rebuild with: node tools/build.mjs
+site/
+# Local databases, backups and secrets - never commit
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.zip
+.env
+.env.*
+wrangler.toml
+.dev.vars
+# OS / editor
+.DS_Store
+Thumbs.db
+node_modules/

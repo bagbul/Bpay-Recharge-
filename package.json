@@ -1,0 +1,1 @@
+{"name":"bagbul-pay","version":"3.0.0","type":"module","private":true,"scripts":{"build":"node tools/build.mjs","test":"node tools/build.mjs && node --test test/*.test.mjs","dev":"node tools/build.mjs && node test/server.mjs"}}
